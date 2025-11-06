@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B25 Emote Sender</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0e0e10;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0;
+      padding: 40px;
+    }
+    h1 {
+      color: #00d9ff;
+    }
+    form {
+      background: #1c1c1e;
+      padding: 20px;
+      border-radius: 12px;
+      width: 300px;
+      box-shadow: 0 0 15px rgba(0, 217, 255, 0.3);
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      border-radius: 6px;
+      border: none;
+      outline: none;
+      background: #2a2a2d;
+      color: #fff;
+    }
+    button {
+      width: 100%;
+      margin-top: 15px;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      background: #00d9ff;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #00b8e6;
+    }
+    pre {
+      background: #1c1c1e;
+      padding: 10px;
+      border-radius: 8px;
+      margin-top: 20px;
+      width: 300px;
+      color: #0f0;
+      font-size: 13px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎮 B25 Emote Sender</h1>
+
+  <form id="emoteForm">
+    <label>Server:</label>
+    <input type="text" id="server" value="india" required />
+
+    <label>Team Code:</label>
+    <input type="text" id="team_code" placeholder="Enter Team Code" required />
+
+    <label>Emote ID:</label>
+    <input type="text" id="emote_id" placeholder="Enter Emote ID" required />
+
+    <label>UIDs (comma separated):</label>
+    <input type="text" id="uids" placeholder="995948167,123456789" required />
+
+    <button type="submit">🚀 Send Request</button>
+  </form>
+
+  <pre id="response">Response will appear here...</pre>
+
+  <script>
+    document.getElementById("emoteForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      const data = {
+        server: document.getElementById("server").value,
+        team_code: document.getElementById("team_code").value,
+        emote_id: document.getElementById("emote_id").value,
+        uids: document.getElementById("uids").value.split(",").map(u => u.trim())
+      };
+
+      document.getElementById("response").textContent = "⏳ Sending request...";
+
+      try {
+        const res = await fetch("https://www.b25cheats.fun/send_emote", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+        const json = await res.json();
+        document.getElementById("response").textContent = JSON.stringify(json, null, 2);
+      } catch (err) {
+        document.getElementById("response").textContent = "❌ Error: " + err.message;
+      }
+    });
+  </script>
+</body>
+</html>
